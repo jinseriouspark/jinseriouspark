@@ -1,0 +1,13 @@
+# core pipeline (relief backend + rendering)
+numpy>=1.24
+trimesh>=4.0
+pillow>=9.0
+matplotlib>=3.7
+imageio>=2.31
+imageio-ffmpeg>=0.4.9   # bundles an ffmpeg binary for mp4 export
+
+# 'hf' backend (real AI generation via a Hugging Face Space)
+gradio_client>=1.0
+
+# web UI (app.py)
+gradio>=4.0
