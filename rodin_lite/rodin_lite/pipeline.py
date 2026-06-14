@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-from .generate import generate_hf, generate_relief
+from .generate import generate_hf, generate_inflate, generate_relief
 from .render import render_turntable
 
 
@@ -43,12 +43,19 @@ def run(
                           hf_token=hf_token, params=gen_params)
     elif backend == "relief":
         gen = generate_relief(image_path, glb_path, depth=relief_depth)
+    elif backend == "inflate":
+        gen = generate_inflate(image_path, glb_path, depth=relief_depth * 2)
     else:
-        raise ValueError(f"Unknown backend: {backend!r} (use 'hf' or 'relief')")
+        raise ValueError(
+            f"Unknown backend: {backend!r} (use 'hf', 'inflate', or 'relief')"
+        )
 
+    # offline backends build the subject upright in the X-Z plane; start the
+    # orbit facing it head-on (looking down -Y).
+    start_azim = 90.0 if backend in ("relief", "inflate") else 0.0
     render = render_turntable(
         gen.glb_path, os.path.join(out_dir, f"{stem}_turntable"),
-        n_frames=n_frames, size=size, fps=fps,
+        n_frames=n_frames, size=size, fps=fps, start_azim=start_azim,
     )
     return Result(
         glb_path=gen.glb_path,

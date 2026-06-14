@@ -41,7 +41,8 @@ with gr.Blocks(title="Rodin-Lite · image → 3D") as demo:
     with gr.Row():
         with gr.Column():
             image = gr.Image(type="filepath", label="Photo")
-            backend = gr.Radio(["relief", "hf"], value="relief", label="Backend")
+            backend = gr.Radio(["inflate", "relief", "hf"], value="inflate",
+                               label="Backend")
             space = gr.Dropdown(
                 ["sf3d", "trellis", "hunyuan3d"], value="sf3d",
                 label="HF Space (hf backend)", allow_custom_value=True,

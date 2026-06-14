@@ -26,8 +26,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("image", help="path to the input photo")
     p.add_argument("-o", "--out-dir", default="outputs", help="output directory")
-    p.add_argument("--backend", choices=["relief", "hf"], default="relief",
-                   help="'relief' = offline height-map; 'hf' = AI Space (Rodin-style)")
+    p.add_argument("--backend", choices=["relief", "inflate", "hf"], default="relief",
+                   help="'relief' = flat height-map; 'inflate' = silhouette depth "
+                        "(both offline); 'hf' = AI Space (Rodin-style)")
     p.add_argument("--space", default="sf3d",
                    help="HF backend: registry key (sf3d/trellis/hunyuan3d) or owner/space")
     p.add_argument("--api-name", default=None, help="override the Space api_name")

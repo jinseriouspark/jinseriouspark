@@ -64,7 +64,8 @@ def render_turntable(
     n_frames: int = 36,
     size: int = 480,
     fps: int = 18,
-    elev: float = 18.0,
+    elev: float = 12.0,
+    start_azim: float = 0.0,
     make_mp4: bool = True,
     make_gif: bool = True,
 ) -> RenderResult:
@@ -80,16 +81,16 @@ def render_turntable(
     frames = []
     dpi = 100
     for i in range(n_frames):
-        az = 360.0 * i / n_frames
+        az = start_azim + 360.0 * i / n_frames
         a = np.radians(az)
         # view direction for painter's sort + shading, matching matplotlib's azim/elev
         e = np.radians(elev)
         view = np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
 
-        shade = 0.35 + 0.65 * np.clip(normals @ light, 0, 1)
-        # flip shading for back-facing tris so the lit side always reads
+        shade = 0.55 + 0.45 * np.abs(normals @ light)
+        # gently dim back-facing tris so the lit side still reads
         facing = np.sign(normals @ view)
-        shade = np.where(facing < 0, shade * 0.6, shade)
+        shade = np.where(facing < 0, shade * 0.8, shade)
         colors = np.clip(base * shade[:, None], 0, 1)
 
         order = np.argsort(centroids @ view)      # far -> near

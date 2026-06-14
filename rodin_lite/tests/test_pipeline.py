@@ -5,7 +5,7 @@ import os
 import numpy as np
 from PIL import Image
 
-from rodin_lite.generate import generate_relief, _extract_glb
+from rodin_lite.generate import generate_inflate, generate_relief, _extract_glb
 from rodin_lite.render import render_turntable
 from rodin_lite.pipeline import run
 
@@ -29,6 +29,19 @@ def test_relief_then_render(tmp_path):
     out = render_turntable(res.glb_path, str(tmp_path / "tt"), n_frames=6, size=120)
     assert out.frames == 6
     assert out.gif_path and os.path.exists(out.gif_path)
+
+
+def test_inflate_is_solid(tmp_path):
+    img = tmp_path / "in.png"
+    _make_image(img)
+    glb = tmp_path / "out.glb"
+    res = generate_inflate(str(img), str(glb), grid=64)
+    assert res.backend == "inflate"
+
+    import trimesh
+    mesh = trimesh.load(str(glb), force="mesh")
+    # a real pillow has depth on both sides of the image plane, not a flat sheet
+    assert mesh.extents[1] > 1e-3
 
 
 def test_full_pipeline(tmp_path):
